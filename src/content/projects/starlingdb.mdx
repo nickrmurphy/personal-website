@@ -21,17 +21,16 @@ server ever being able to read it.
 ## How it works
 
 Each app reads and writes its own database file on the device, so everything is instant and works
-offline, and changes sync in the background. The engine is written in Rust and built to
-WebAssembly, so the same database runs in the browser, on Node and Bun, and on Cloudflare, which is
-how [Notebook](/projects/notebook) works offline right in the browser. Before anything leaves the
-device, it's encrypted with a key only your passphrase unlocks, so the server only stores and relays
-data it can't read. Every copy keeps a hash of all its records, so a sync sends only the records
-that differ. When two devices edit the same record, the changes merge field by field, so edits to
-different fields both survive. One small server on Cloudflare handles sign-in and sync for every
-app.
+offline, and changes sync in the background. It's written in Rust and runs anywhere from a browser
+tab to a server on Cloudflare, which is how [Notebook](/projects/notebook) works offline right in
+the browser.
+
+Before anything leaves the device, it's encrypted with a key only your passphrase unlocks, so the
+server only stores and relays data it can't read. A sync sends only the records that changed, and
+when two devices edit the same record, edits to different fields both survive. One small server on
+Cloudflare handles sign-in and sync for every app.
 
 StarlingDB grew out of Starling, my first sync library, which added sync on top of SQLite. This time
 sync is built into the database itself. Notebook and Plates both sync through it today, and I plan
-to keep improving it over time. I've got my eyes set on things like private groups, and on taking it
-out of alpha so other developers can build on it too. The [documentation](https://starlingdb.dev)
-is already a good place to start.
+to keep improving it. I've got my eyes set on things like private groups, and on taking it out of
+alpha so other developers can [build on it](https://starlingdb.dev) too.

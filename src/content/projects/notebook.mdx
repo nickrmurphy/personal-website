@@ -13,20 +13,19 @@ wants one simple, private place for their day. I design and build it myself, and
 
 Each day is a plain ruled list of notes and tasks that you edit in place, like lines in a text
 editor. Alongside it are your habits, the tasks you've pinned, and the day's events from your iCloud or
-Fastmail calendar. At the end of each week, AI can write you a short recap, with zero
-data retention. Your notes work offline and stay private.
+Fastmail calendar. At the end of each week, AI can write you a short recap, with zero data
+retention. Your notes work offline and stay private.
 
 ## How it works
 
-Notes are saved to a [StarlingDB](/projects/starlingdb) file on your device, my own database, so
+Notes are saved on your device with [StarlingDB](/projects/starlingdb), my own database, so
 everything is instant and works offline. In the background they sync, encrypted on the device first,
-so the server only relays data it can't read. Weekly recaps are the
-one time readable text leaves the device, and only when you ask: it goes to an AI service that never
-learns who sent it.
+so the server only relays data it can't read. Weekly recaps are the one time readable text leaves
+the device, and only when you ask: it goes to an AI service that never learns who sent it.
 
 It's a web app at [notebook.byearlybird.com](https://notebook.byearlybird.com), so anyone can try
 it without installing anything. Add it to your home screen and it opens like any other app, even
-offline. For a few weeks it was also a Mac and iPhone app built with [Tauri](https://tauri.app), but
-once notes and calendars worked in the browser, the native app only slowed down each release.
+offline. For a few weeks it was also a Mac and iPhone app built with [Tauri](https://tauri.app), but once
+notes and calendars worked in the browser, the native app just slowed down every release.
 
 The sticky notes are gone from my desk.
