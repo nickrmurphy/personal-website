@@ -1,0 +1,36 @@
+---
+title: StarlingDB
+summary: "The database behind my apps: end-to-end encrypted, and works offline."
+image: /images/projects/starlingdb.png
+imageAlt: A wide mesh of outlined nodes, each linked to its nearest neighbors, with no node at the center
+link: https://starlingdb.dev
+order: 3
+---
+
+Every app I wanted to build needed the same hard parts: sync across devices, working offline, and
+keeping people's data private, even from me. Rather than solve them again in every app, I built
+StarlingDB to solve them once.
+
+I've designed it myself for the kind of apps I want to exist: ones I can confidently share with
+friends, family and anyone else.
+
+An app gets a local database with end-to-end encrypted sync, set up with one function call. You pick
+a passphrase once on each device, and from then on your data moves between your devices without the
+server ever being able to read it.
+
+## How it works
+
+Each app reads and writes its own database file on the device, so everything is instant and works
+offline, and changes sync in the background. It's written in Rust and runs anywhere from a browser
+tab to a server on Cloudflare, which is how [Notebook](/projects/notebook) works offline right in
+the browser.
+
+Before anything leaves the device, it's encrypted with a key only your passphrase unlocks, so the
+server only stores and relays data it can't read. A sync sends only the records that changed, and
+when two devices edit the same record, edits to different fields both survive. One small server on
+Cloudflare handles sign-in and sync for every app.
+
+StarlingDB grew out of Starling, my first sync library, which added sync on top of SQLite. This time
+sync is built into the database itself. Notebook and Plates both sync through it today, and I plan
+to keep improving it. I've got my eyes set on things like private groups, and on taking it out of
+alpha so other developers can [build on it](https://starlingdb.dev) too.

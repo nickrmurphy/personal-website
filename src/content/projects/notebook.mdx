@@ -1,6 +1,6 @@
 ---
 title: Notebook
-summary: Simple, private daily notes, tasks and habits, on the web, Mac and iPhone.
+summary: Simple, private daily notes, tasks and habits, on the web and your phone's home screen.
 image: /images/projects/notebook.png
 imageAlt: Notebook on a Mac and on an iPhone, showing today's notes and tasks, habits, pinned tasks, and a month calendar
 link: https://notebook.byearlybird.com
@@ -12,20 +12,20 @@ ask you to organize before you write, with folders, tags and pages. Notebook is 
 wants one simple, private place for their day. I design and build it myself, and I use it every day.
 
 Each day is a plain ruled list of notes and tasks that you edit in place, like lines in a text
-editor. Alongside it are your habits, the tasks you've pinned, and, on Mac and iPhone, the day's
-events from your own calendars. At the end of each week, AI can write you a short recap, with zero
-data retention. Your notes work offline and stay private.
+editor. Alongside it are your habits, the tasks you've pinned, and the day's events from your iCloud or
+Fastmail calendar. At the end of each week, AI can write you a short recap, with zero data
+retention. Your notes work offline and stay private.
 
 ## How it works
 
-Notes are saved to a database on your device, so everything is instant and works offline. In the
-background they sync through [Starling](/projects/starling), my own sync library, which encrypts
-everything on the device first, so the server only relays data it can't read. Weekly recaps are the
-one time readable text leaves the device, and only when you ask: it goes to an AI service that never
-learns who sent it.
+Notes are saved on your device with [StarlingDB](/projects/starlingdb), my own database, so
+everything is instant and works offline. In the background they sync, encrypted on the device first,
+so the server only relays data it can't read. Weekly recaps are the one time readable text leaves
+the device, and only when you ask: it goes to an AI service that never learns who sent it.
 
-It's one app in three places: on the web at [notebook.byearlybird.com](https://notebook.byearlybird.com),
-so anyone can try it without installing anything, and as Mac and iPhone apps built with
-[Tauri](https://tauri.app).
+It's a web app at [notebook.byearlybird.com](https://notebook.byearlybird.com), so anyone can try
+it without installing anything. Add it to your home screen and it opens like any other app, even
+offline. For a few weeks it was also a Mac and iPhone app built with [Tauri](https://tauri.app), but once
+notes and calendars worked in the browser, the native app just slowed down every release.
 
 The sticky notes are gone from my desk.
