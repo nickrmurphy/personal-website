@@ -1,16 +1,12 @@
 import { ArrowLeftIcon } from "@phosphor-icons/react/dist/csr/ArrowLeft";
 import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/csr/ArrowUpRight";
-import { Link, createFileRoute, notFound, redirect } from "@tanstack/react-router";
+import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 
 import { getProject } from "@/lib/projects";
 import { getSiteOrigin } from "@/lib/site-origin";
 
 export const Route = createFileRoute("/projects/$slug")({
   loader: ({ params }) => {
-    // The Starling page became StarlingDB; keep links to the old address working.
-    if (params.slug === "starling") {
-      throw redirect({ to: "/projects/$slug", params: { slug: "starlingdb" }, statusCode: 301 });
-    }
     const project = getProject(params.slug);
     if (!project) throw notFound();
     return project.meta;
