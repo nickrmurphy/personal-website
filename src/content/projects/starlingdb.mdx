@@ -1,6 +1,6 @@
 ---
 title: StarlingDB
-summary: "The database behind my apps: a copy on every device, merged in any order, with end-to-end encrypted sync."
+summary: "The database behind my apps: end-to-end encrypted, and works offline."
 image: /images/projects/starlingdb.png
 imageAlt: A wide mesh of outlined nodes, each linked to its nearest neighbors, with no node at the center
 link: https://starlingdb.dev
@@ -8,33 +8,30 @@ order: 3
 ---
 
 Every app I wanted to build needed the same hard parts: sync across devices, working offline, and
-keeping people's data private, even from me. My first answer was Starling, a sync library layered on
-SQLite. StarlingDB replaces it with a database where syncing is built in, rather than added on top.
+keeping people's data private, even from me. Building those again for each app would mean getting
+the hardest parts wrong more than once. StarlingDB is that foundation, built once.
 
 I design and build it myself, for the kind of apps I want to exist: ones I can confidently share
 with friends, family and anyone else.
 
-You keep a copy of the database for every person, device or agent, write to each copy on its own,
-and merge the copies in any order. However the merges happen, the copies end up the same.
+An app gets a local database with end-to-end encrypted sync, set up with one function call. You pick
+a passphrase once on each device, and from then on your data moves between your devices without the
+server ever being able to read it.
 
 ## How it works
 
-Each copy is a single file that the app reads and writes directly, so everything is instant and
-works offline. The engine is written in Rust and built to WebAssembly, so the same database runs in
-the browser, on Node and Bun, and on Cloudflare, where each person's copy lives in a Durable Object.
+Each app reads and writes its own database file on the device, so everything is instant and works
+offline, and changes sync in the background. The engine is written in Rust and built to
+WebAssembly, so the same database runs in the browser, on Node and Bun, and on Cloudflare, which is
+how [Notebook](/projects/notebook) works offline right in the browser. Before anything leaves the
+device, it's encrypted with a key only your passphrase unlocks, so the server only stores and relays
+data it can't read. Every copy keeps a hash of all its records, so a sync sends only the records
+that differ. When two devices edit the same record, the changes merge field by field, so edits to
+different fields both survive. One small server on Cloudflare handles sign-in and sync for every
+app.
 
-Every copy has a root hash that covers all of its records, so two copies with the same records have
-the same hash. A sync compares the copies from the root down and sends only the records that differ.
-When one record has changed on each side, a sync takes a handful of requests and about 25 KB,
-whether the database holds ten thousand records or a million. Each field remembers which write set
-it, so when two devices edit the same record, edits to different fields both survive.
-
-For end-to-end encryption, the device seals each field before it syncs. The server merges records it
-can't read, and in my apps, the key is unlocked by a passphrase you choose once on each device.
-
-To trust it with people's notes, I test it with a deterministic simulation. Three copies write,
-merge and sync while messages arrive late or twice, disks fail and crashes lose work. After every
-step, each copy has to recover, and all of them have to agree.
-
-Notebook and Plates keep their records in it today. It's still in alpha, so the file format and API
-can change, and the [documentation](https://starlingdb.dev) shows how to build on it.
+StarlingDB grew out of Starling, my first sync library, which added sync on top of SQLite. This time
+sync is built into the database itself. Notebook and Plates both sync through it today, and I plan
+to keep improving it over time. I've got my eyes set on things like private groups, and on taking it
+out of alpha so other developers can build on it too. The [documentation](https://starlingdb.dev)
+is already a good place to start.
