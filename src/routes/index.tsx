@@ -14,6 +14,7 @@ const workHistory: WorkItem[] = [
   {
     title: "Engineering Manager",
     company: "Higharc",
+    companyUrl: "https://higharc.com",
     location: "Remote",
     startYear: 2026,
     endYear: "present",
@@ -21,6 +22,7 @@ const workHistory: WorkItem[] = [
   {
     title: "Senior Software Engineer, Team Lead",
     company: "STEAMe",
+    companyUrl: "https://steame.com",
     location: "Chicago, IL",
     startYear: 2024,
     endYear: 2026,
@@ -28,6 +30,7 @@ const workHistory: WorkItem[] = [
   {
     title: "Senior Software Engineer",
     company: "Unite Us",
+    companyUrl: "https://uniteus.com",
     location: "Remote",
     startYear: 2021,
     endYear: 2023,
@@ -35,6 +38,7 @@ const workHistory: WorkItem[] = [
   {
     title: "Development Team Manager",
     company: "Applied Systems",
+    companyUrl: "https://appliedsystems.com",
     location: "University Park, IL",
     startYear: 2019,
     endYear: 2021,

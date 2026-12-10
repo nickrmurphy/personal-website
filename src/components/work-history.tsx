@@ -3,6 +3,8 @@ import { SectionHeading } from "@/components/section-heading";
 export type WorkItem = {
   title: string;
   company: string;
+  // The company's website; when set, the company name links out to it.
+  companyUrl?: string;
   location: string;
   startYear: number;
   // "present" marks the current role and shows the Current tag.
@@ -26,7 +28,19 @@ export function WorkHistory({ items }: { items: WorkItem[] }) {
             <div className="space-y-0.5">
               <div className="font-semibold">{item.title}</div>
               <div className="text-eb-text-muted">
-                {item.company} · {item.location}
+                {item.companyUrl ? (
+                  <a
+                    href={item.companyUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline decoration-eb-border underline-offset-4 transition-colors duration-200 hover:text-eb-text hover:decoration-eb-text"
+                  >
+                    {item.company}
+                  </a>
+                ) : (
+                  item.company
+                )}{" "}
+                · {item.location}
               </div>
               {item.previousTitle && (
                 <div className="text-eb-text-muted">Previously {item.previousTitle}</div>
