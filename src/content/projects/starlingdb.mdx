@@ -16,9 +16,10 @@ I design and build it to power the kind of apps I want to exist: ones I can conf
 friends, family and anyone else. It's open source, so anyone who wants to build apps like that can
 use it too.
 
-StarlingDB is an embedded database: every device keeps its own copy. Copies merge in any order and
-always converge on the same records, so apps never write merge code. Edits to different fields of a
-record both survive, and a deletion always wins.
+StarlingDB is an embedded database: it runs inside your app, with no database server to manage, like
+SQLite. The difference is that sync and privacy are built in from the start, without requiring
+extensions or external libraries and services. Every device keeps its own copy, and the copies merge
+with no custom merge logic required.
 
 ## How it works
 
