@@ -1,36 +1,40 @@
 ---
 title: StarlingDB
-summary: "The database behind my apps: end-to-end encrypted, and works offline."
+summary: "An embedded database for apps and agents: every device gets a copy, and copies merge in any order."
 image: /images/projects/starlingdb.png
 imageAlt: A flock of small pixel birds, each shaped like the StarlingDB logo, sweeping in a ribbon from the bottom left to the top right
 link: https://starlingdb.dev
 order: 3
 ---
 
-Every app I wanted to build needed the same hard parts: sync across devices, working offline, and
-keeping people's data private, even from me. Rather than solve them again in every app, I built
-StarlingDB to solve them once.
+Every app I wanted to build needed the same hard parts: working offline, syncing across devices, and
+keeping people's data private, even from whoever runs the server. I built StarlingDB to solve them
+once.
 
-I've designed it myself for the kind of apps I want to exist: ones I can confidently share with
-friends, family and anyone else.
-
-An app gets a local database with end-to-end encrypted sync, set up with one function call. You pick
-a passphrase once on each device, and from then on your data moves between your devices without the
-server ever being able to read it.
+Every user, device and agent keeps its own copy of the database: one file that the app reads and
+writes directly, so everything is instant and works offline. Copies merge in any order, as often as
+you like, and always end up with the same records. You never write merge code. When two copies edit
+the same record, edits to different fields both survive, and a deletion always wins.
 
 ## How it works
 
-Each app reads and writes its own database file on the device, so everything is instant and works
-offline, and changes sync in the background. It's written in Rust and runs anywhere from a browser
-tab to a server on Cloudflare, which is how [Notebook](/projects/notebook) works offline right in
-the browser.
+Each copy keeps its records in a tree of hashes, so two copies can find exactly which records differ
+without sending the rest. A sync with one change on each side sends about 25 KB, whether the
+database holds ten thousand records or a million. It's written in Rust and runs in the browser, on
+Node and Bun, and in Cloudflare Durable Objects, where a small sync server keeps each user's copy and
+tells their other devices when something changes.
 
-Before anything leaves the device, it's encrypted with a key only your passphrase unlocks, so the
-server only stores and relays data it can't read. A sync sends only the records that changed, and
-when two devices edit the same record, edits to different fields both survive. One small server on
-Cloudflare handles sign-in and sync for every app.
+Encryption is one option away. Open the database with a secret, and the server only ever holds
+sealed values it can't read, which still merge field by field. That works for one person's devices
+and for projects shared between people.
 
-StarlingDB grew out of Starling, my first sync library, which added sync on top of SQLite. This time
-sync is built into the database itself. Notebook and Plates both sync through it today, and I plan
-to keep improving it. I've got my eyes set on things like private groups, and on taking it out of
-alpha so other developers can [build on it](https://starlingdb.dev) too.
+Copies suit AI agents too. Give each agent its own copy, let them all work at once, then check each
+one's work and merge it back or throw it away. A command-line tool lets any agent read, write, diff
+and merge database files from a shell, and it can even handle merges for git.
+
+Because people's data depends on it, I test it with a deterministic simulation that replays crashes,
+disk failures and damaged files from a seed, and checks that every copy ends with the same records.
+
+It's open source and in alpha, so the file format and the API can still change. Next, I want to
+bring it to native apps on iOS, Android and desktop, and add things like indexes and reactive reads.
+You can [read the docs and try it](https://starlingdb.dev).
