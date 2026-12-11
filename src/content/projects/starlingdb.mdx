@@ -1,40 +1,55 @@
 ---
 title: StarlingDB
-summary: "An embedded database for apps and agents: every device gets a copy, and copies merge in any order."
+summary: "An embedded database for apps and agents, with end-to-end encrypted sync, written in Rust."
 image: /images/projects/starlingdb.png
 imageAlt: A flock of small pixel birds, each shaped like the StarlingDB logo, sweeping in a ribbon from the bottom left to the top right
 link: https://starlingdb.dev
 order: 3
 ---
 
-Every app I wanted to build needed the same hard parts: working offline, syncing across devices, and
-keeping people's data private, even from whoever runs the server. I built StarlingDB to solve them
-once.
+I want the apps I build to keep three promises: they work without a connection, your data stays
+private (even from me), and what you do on one device shows up on the rest. Those are also some of
+the hardest parts to get right, so instead of rebuilding them for each app, I built them once:
+StarlingDB.
 
-Every user, device and agent keeps its own copy of the database: one file that the app reads and
-writes directly, so everything is instant and works offline. Copies merge in any order, as often as
-you like, and always end up with the same records. You never write merge code. When two copies edit
-the same record, edits to different fields both survive, and a deletion always wins.
+I design and build it to power the kind of apps I want to exist: ones I can confidently share with
+friends, family and anyone else. It's open source, so anyone who wants to build apps like that can
+use it too.
+
+StarlingDB is an embedded database: every device keeps its own copy. Copies merge in any order and
+always converge on the same records, so apps never write merge code. Edits to different fields of a
+record both survive, and a deletion always wins.
 
 ## How it works
 
-Each copy keeps its records in a tree of hashes, so two copies can find exactly which records differ
-without sending the rest. A sync with one change on each side sends about 25 KB, whether the
-database holds ten thousand records or a million. It's written in Rust and runs in the browser, on
-Node and Bun, and in Cloudflare Durable Objects, where a small sync server keeps each user's copy and
-tells their other devices when something changes.
+The core is written in Rust, so the same engine can run on many platforms. Today it compiles to
+WebAssembly for JavaScript runtimes like the browser, Node and Bun. Native builds for iOS, Android
+and desktop are possible too, and they're up next.
 
-Encryption is one option away. Open the database with a secret, and the server only ever holds
-sealed values it can't read, which still merge field by field. That works for one person's devices
-and for projects shared between people.
+With StarlingDB, all of an app's data lives in a single file that the app reads and writes in its
+own process, with no database server needed. That's what lets everything run on the device, even
+offline. The file can sit on any storage that implements a small file interface: the browser's
+private file system, a file on a server's disk, or a Cloudflare Durable Object's storage.
 
-Copies suit AI agents too. Give each agent its own copy, let them all work at once, then check each
-one's work and merge it back or throw it away. A command-line tool lets any agent read, write, diff
-and merge database files from a shell, and it can even handle merges for git.
+To make syncing across devices easy and reliable, the data is organized into a
+[Merkle search tree](https://inria.hal.science/hal-02303490), where each node carries a hash of
+everything beneath it. Two copies can then compare their trees from the top down and quickly find
+exactly what differs.
 
-Because people's data depends on it, I test it with a deterministic simulation that replays crashes,
-disk failures and damaged files from a seed, and checks that every copy ends with the same records.
+It turns out these same traits make it ideal for AI agents, too. Agents sharing one database usually
+have to take turns, or risk changing data underneath another agent while it works. With StarlingDB,
+each agent works on its own copy, and the copies merge cleanly with the others. The command-line
+tool makes it easy for any agent with a shell to use.
 
-It's open source and in alpha, so the file format and the API can still change. Next, I want to
-bring it to native apps on iOS, Android and desktop, and add things like indexes and reactive reads.
-You can [read the docs and try it](https://starlingdb.dev).
+Because a merge only needs to know which version of each field is newer, not what the field says,
+end-to-end encryption slots in with a single option. Open the database with a secret, and the
+server only ever stores encrypted values it can't read, which still merge field by field. That works
+for one person's devices and for projects shared between people.
+
+None of this matters unless it holds up when things go wrong, since people's data depends on it. So
+StarlingDB is tested with a
+[deterministic simulation](https://martinfowler.com/articles/deterministic-simulation-testing.html)
+that replays crashes, disk failures and damaged files, and checks that every copy ends up the same.
+
+It's still in alpha, but I'm using it in my apps today. You can
+[read the docs or try a demo here](https://starlingdb.dev).
