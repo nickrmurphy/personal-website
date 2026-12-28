@@ -26,7 +26,7 @@ export function WorkHistory({ items }: { items: WorkItem[] }) {
               {item.startYear} – {item.endYear === "present" ? "Present" : item.endYear}
             </div>
             <div className="space-y-0.5">
-              <div className="font-semibold">{item.title}</div>
+              <div className="font-heading font-semibold">{item.title}</div>
               <div className="text-eb-text-muted">
                 {item.companyUrl ? (
                   <a
@@ -48,7 +48,7 @@ export function WorkHistory({ items }: { items: WorkItem[] }) {
             </div>
             <div>
               {item.endYear === "present" && (
-                <span className="inline-flex items-center h-6 px-2.5 rounded-pill bg-eb-green text-xs font-medium leading-none">
+                <span className="inline-flex items-center h-6 px-2.5 rounded-pill bg-eb-green text-xs font-semibold leading-none">
                   Current
                 </span>
               )}

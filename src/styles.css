@@ -1,5 +1,6 @@
 @import "tailwindcss";
-@import "@fontsource-variable/rubik";
+@import "@fontsource-variable/karla";
+@import "@fontsource-variable/schibsted-grotesk";
 @plugin "@tailwindcss/typography";
 
 /* Site tokens. Dark only. The colours are sampled from a photo of a sage green
@@ -24,7 +25,9 @@
   --eb-scrim: #000;
 
   /* Type */
-  --eb-font-family: "Rubik Variable", "Rubik", system-ui, sans-serif;
+  --eb-font-family: "Karla Variable", "Karla", system-ui, sans-serif;
+  --eb-font-family-heading:
+    "Schibsted Grotesk Variable", "Schibsted Grotesk", system-ui, sans-serif;
   --eb-font-size-body: 1rem;
   --eb-font-weight-body: 400;
   --eb-line-height-body: 1.5;
@@ -36,7 +39,7 @@
   --eb-font-size-display-3: 2.75rem;
   --eb-font-weight-display: 700;
   --eb-line-height-display: 1;
-  --eb-letter-spacing-display: -0.035em;
+  --eb-letter-spacing-display: -0.03em;
 
   /* Shape */
   --eb-radius-surface: 6px;
@@ -71,6 +74,7 @@
   --color-eb-hill-near: var(--eb-hill-near);
 
   --font-sans: var(--eb-font-family);
+  --font-heading: var(--eb-font-family-heading);
 
   --text-body: var(--eb-font-size-body);
   --text-body--line-height: var(--eb-line-height-body);
@@ -125,6 +129,7 @@ body {
 
 /* Section headings sit close to their text. */
 .prose-eb :is(h2, h3) {
+  font-family: var(--eb-font-family-heading);
   font-weight: 600;
   margin-bottom: 0.75rem;
 }

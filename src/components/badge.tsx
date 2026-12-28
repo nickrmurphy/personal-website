@@ -23,7 +23,7 @@ export function LinkBadge({
       aria-label={label}
       target="_blank"
       rel="noreferrer"
-      className={`inline-flex h-11 items-center justify-center gap-2 px-5 rounded-pill border text-body leading-none font-medium whitespace-nowrap select-none transition-[background-color,border-color,color,transform] duration-200 ease-(--eb-ease-standard) active:scale-98 [&>svg]:size-4 [&>svg]:flex-none ${variantClasses[variant]}`}
+      className={`inline-flex h-11 items-center justify-center gap-2 px-5 rounded-pill border text-body leading-none font-semibold whitespace-nowrap select-none transition-[background-color,border-color,color,transform] duration-200 ease-(--eb-ease-standard) active:scale-98 [&>svg]:size-4 [&>svg]:flex-none ${variantClasses[variant]}`}
     >
       {children}
     </a>

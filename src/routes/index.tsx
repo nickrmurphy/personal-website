@@ -59,7 +59,7 @@ function App() {
       <header className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-8 sm:gap-12">
         <div className="flex flex-col gap-6">
           <div className="space-y-4">
-            <h1 className="text-display-3 sm:text-display-2 font-bold tracking-(--eb-letter-spacing-display) text-balance text-center sm:text-left">
+            <h1 className="font-heading text-display-3 sm:text-display-2 font-bold tracking-(--eb-letter-spacing-display) text-balance text-center sm:text-left">
               Hi! I'm Nick.
             </h1>
             <p className="text-title font-normal max-w-prose text-center sm:text-left text-balance sm:text-pretty">

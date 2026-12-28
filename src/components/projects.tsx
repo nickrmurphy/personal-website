@@ -24,7 +24,7 @@ export function Projects({ items }: { items: ProjectMeta[] }) {
                 />
               </div>
               <div className="space-y-1">
-                <div className="font-semibold">{project.title}</div>
+                <div className="font-heading font-semibold">{project.title}</div>
                 <div className="text-eb-text-muted">{project.summary}</div>
                 <div className="pt-1 font-semibold text-eb-accent underline-offset-4 group-hover:underline">
                   Read the write-up →
