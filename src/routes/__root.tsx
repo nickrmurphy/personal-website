@@ -1,5 +1,6 @@
 import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
 
+import { Hills } from "@/components/hills";
 import { getSiteOrigin } from "@/lib/site-origin";
 import appCss from "../styles.css?url";
 
@@ -62,6 +63,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         {children}
+        <Hills />
         <Scripts />
       </body>
     </html>

@@ -56,35 +56,33 @@ const values: ValueItem[] = [
 function App() {
   return (
     <main className="space-y-16 px-4 py-10 sm:p-10 max-w-5xl mx-auto min-h-screen">
-      <header className="flex flex-col-reverse sm:flex-row gap-8">
-        <div className="w-full sm:w-2/3 flex flex-col items-start justify-start gap-6">
+      <header className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-8 sm:gap-12">
+        <div className="flex flex-col gap-6">
           <div className="space-y-4">
-            <h1 className="text-display-3 sm:text-display-2 font-extrabold tracking-(--eb-letter-spacing-display) text-balance text-center sm:text-left">
+            <h1 className="text-display-3 sm:text-display-2 font-bold tracking-(--eb-letter-spacing-display) text-balance text-center sm:text-left">
               Hi! I'm Nick.
             </h1>
-            <p className="text-title font-normal max-w-prose text-center sm:text-left">
+            <p className="text-title font-normal max-w-prose text-center sm:text-left text-balance sm:text-pretty">
               I'm a software engineer based in Chicago. I care about helping people do their best
               work, through the products I build and the teams I'm part of.
             </p>
           </div>
-          <div className="flex gap-3 mt-auto flex-wrap justify-center sm:justify-start w-full">
+          <div className="flex gap-3 flex-wrap justify-center sm:justify-start">
             <LinkBadge
               href="https://www.linkedin.com/in/nrmurphy"
               label="LinkedIn"
               variant="primary"
             >
               <LinkedinLogoIcon weight="bold" />
-              <span className="sm:block hidden">LinkedIn</span>
+              LinkedIn
             </LinkBadge>
             <LinkBadge href="https://github.com/nickrmurphy" label="GitHub" variant="secondary">
               <GithubLogoIcon weight="bold" />
-              <span className="sm:block hidden">GitHub</span>
+              GitHub
             </LinkBadge>
           </div>
         </div>
-        <div className="w-full sm:w-1/3 flex justify-center sm:justify-end">
-          <ProfilePhoto src="/avatar-circle.svg" alt="Nick Murphy" />
-        </div>
+        <ProfilePhoto src="/avatar-circle.svg" alt="Nick Murphy" />
       </header>
       <WorkHistory items={workHistory} />
       <Projects items={projects} />

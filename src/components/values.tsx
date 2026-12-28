@@ -11,17 +11,12 @@ export function Values({ items }: { items: ValueItem[] }) {
     <section>
       <SectionHeading>Values</SectionHeading>
       <ul className="grid sm:grid-cols-2 gap-x-10">
-        {items.map((value, index) => (
-          <li key={value.title} className="py-5 border-b border-eb-muted flex gap-4">
-            <div className="font-semibold text-eb-text-muted tabular-nums">
-              {String(index + 1).padStart(2, "0")}
-            </div>
-            <div className="space-y-1">
-              <div className="text-title">{value.title}</div>
-              {value.description && (
-                <div className="text-eb-text-muted max-w-prose">{value.description}</div>
-              )}
-            </div>
+        {items.map((value) => (
+          <li key={value.title} className="py-5 border-b border-eb-muted space-y-1">
+            <div className="text-title">{value.title}</div>
+            {value.description && (
+              <div className="text-eb-text-muted max-w-prose">{value.description}</div>
+            )}
           </li>
         ))}
       </ul>

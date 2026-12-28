@@ -48,7 +48,7 @@ export function WorkHistory({ items }: { items: WorkItem[] }) {
             </div>
             <div>
               {item.endYear === "present" && (
-                <span className="inline-flex items-center h-6 px-2.5 rounded-pill bg-eb-muted text-xs font-semibold leading-none">
+                <span className="inline-flex items-center h-6 px-2.5 rounded-pill bg-eb-green text-xs font-medium leading-none">
                   Current
                 </span>
               )}

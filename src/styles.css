@@ -1,40 +1,45 @@
 @import "tailwindcss";
-@import "@fontsource-variable/karla";
+@import "@fontsource-variable/rubik";
 @plugin "@tailwindcss/typography";
 
-/* EB design system tokens. Dark only. */
+/* Site tokens. Dark only. The colours are sampled from a photo of a sage green
+   vintage Bronco in the woods, some of them lightened. */
 :root {
   color-scheme: dark;
 
   /* Colour */
-  --eb-background: #1d1d1b;
-  --eb-text: #f3f0e9;
-  --eb-text-muted: #f3f0e9a6; /* text at 65% */
-  --eb-primary: #f2efe8;
-  --eb-primary-text: #1d1d1b;
-  --eb-border: #7a7873;
-  --eb-muted: #42413d;
-  --eb-accent: #f5bb77;
+  --eb-background: #1f211a; /* the woods */
+  --eb-text: #f0eee5; /* the roof */
+  --eb-text-muted: #b1b1a6;
+  --eb-primary: #f0eee5;
+  --eb-primary-text: #1f211a;
+  --eb-border: #6f7568;
+  --eb-muted: #3c3f35;
+  --eb-accent: #d18528; /* the marker light */
+  --eb-green: #566351; /* the door paint */
+  --eb-hill-far: #3f493b;
+  --eb-hill-mid: var(--eb-green);
+  --eb-hill-near: #7f8d79;
   --eb-danger: #e86f66;
   --eb-scrim: #000;
 
   /* Type */
-  --eb-font-family: "Karla Variable", "Karla", system-ui, sans-serif;
-  --eb-font-size-body: 0.875rem;
+  --eb-font-family: "Rubik Variable", "Rubik", system-ui, sans-serif;
+  --eb-font-size-body: 1rem;
   --eb-font-weight-body: 400;
   --eb-line-height-body: 1.5;
   --eb-font-size-title: 1.25rem;
   --eb-font-weight-title: 600;
   --eb-line-height-title: 1.3;
   --eb-font-size-display-1: 4.5rem;
-  --eb-font-size-display-2: 3rem;
-  --eb-font-size-display-3: 2rem;
-  --eb-font-weight-display: 800;
+  --eb-font-size-display-2: 3.75rem;
+  --eb-font-size-display-3: 2.75rem;
+  --eb-font-weight-display: 700;
   --eb-line-height-display: 1;
-  --eb-letter-spacing-display: -0.01em;
+  --eb-letter-spacing-display: -0.035em;
 
   /* Shape */
-  --eb-radius-surface: 2px;
+  --eb-radius-surface: 6px;
   --eb-radius-pill: 9999px;
   --eb-border-width: 1px;
 
@@ -60,6 +65,10 @@
   --color-eb-muted: var(--eb-muted);
   --color-eb-accent: var(--eb-accent);
   --color-eb-danger: var(--eb-danger);
+  --color-eb-green: var(--eb-green);
+  --color-eb-hill-far: var(--eb-hill-far);
+  --color-eb-hill-mid: var(--eb-hill-mid);
+  --color-eb-hill-near: var(--eb-hill-near);
 
   --font-sans: var(--eb-font-family);
 
@@ -93,7 +102,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Long-form text (project write-ups) in EB colours. */
+/* Long-form text (project write-ups) in the site's colours. */
 .prose-eb {
   --tw-prose-body: var(--eb-text);
   --tw-prose-headings: var(--eb-text);
