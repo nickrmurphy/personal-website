@@ -4,7 +4,8 @@
 @plugin "@tailwindcss/typography";
 
 /* Site tokens. Dark only. The colours are sampled from a photo of a sage green
-   vintage Bronco in the woods, some of them lightened. */
+   vintage Bronco in the woods, some of them lightened. The accent is the original
+   site yellow. */
 :root {
   color-scheme: dark;
 
@@ -16,7 +17,7 @@
   --eb-primary-text: #1f211a;
   --eb-border: #6f7568;
   --eb-muted: #3c3f35;
-  --eb-accent: #d18528; /* the marker light */
+  --eb-accent: #f5bb77;
   --eb-green: #566351; /* the door paint */
   --eb-hill-far: #3f493b;
   --eb-hill-mid: var(--eb-green);
