@@ -20,7 +20,7 @@ export function WorkHistory({ items }: { items: WorkItem[] }) {
         {items.map((item) => (
           <li
             key={`${item.company}-${item.startYear}`}
-            className="py-4 border-b border-eb-muted grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 sm:grid-cols-[8rem_minmax(0,1fr)_auto] sm:gap-x-6 items-baseline"
+            className="py-4 border-b border-eb-border grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 sm:grid-cols-[8rem_minmax(0,1fr)_auto] sm:gap-x-6 items-baseline"
           >
             <div className="col-span-full sm:col-span-1 text-eb-text-muted tabular-nums whitespace-nowrap">
               {item.startYear} – {item.endYear === "present" ? "Present" : item.endYear}

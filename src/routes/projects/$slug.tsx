@@ -44,7 +44,7 @@ function ProjectPage() {
       <img
         src={project.image}
         alt={project.imageAlt}
-        className="aspect-video w-full object-cover rounded-surface border border-eb-muted"
+        className="aspect-video w-full object-cover rounded-surface border border-eb-border"
       />
       <header className="space-y-3">
         <h1 className="font-heading text-display-3 sm:text-display-2 font-bold tracking-(--eb-letter-spacing-display) text-balance">

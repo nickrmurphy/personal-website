@@ -9,21 +9,16 @@
 :root {
   color-scheme: dark;
 
-  /* Colour */
+  /* Colour: six in all. The rest are roles that point at them. */
   --eb-background: #1f211a; /* the woods */
   --eb-text: #f0eee5; /* the roof */
-  --eb-text-muted: #b1b1a6;
-  --eb-primary: #f0eee5;
-  --eb-primary-text: #1f211a;
-  --eb-border: #6f7568;
-  --eb-muted: #3c3f35;
+  --eb-text-muted: #c4beb2; /* the wheels, also the beard in the portrait */
   --eb-accent: #f5bb77;
   --eb-green: #566351; /* the door paint */
-  --eb-hill-far: #3f493b;
-  --eb-hill-mid: var(--eb-green);
-  --eb-hill-near: #7f8d79;
-  --eb-danger: #e86f66;
-  --eb-scrim: #000;
+  --eb-green-light: #7f8d79;
+  --eb-primary: var(--eb-text);
+  --eb-primary-text: var(--eb-background);
+  --eb-border: var(--eb-green);
 
   /* Type */
   --eb-font-family: "Karla Variable", "Karla", system-ui, sans-serif;
@@ -66,13 +61,9 @@
   --color-eb-primary: var(--eb-primary);
   --color-eb-primary-text: var(--eb-primary-text);
   --color-eb-border: var(--eb-border);
-  --color-eb-muted: var(--eb-muted);
   --color-eb-accent: var(--eb-accent);
-  --color-eb-danger: var(--eb-danger);
   --color-eb-green: var(--eb-green);
-  --color-eb-hill-far: var(--eb-hill-far);
-  --color-eb-hill-mid: var(--eb-hill-mid);
-  --color-eb-hill-near: var(--eb-hill-near);
+  --color-eb-green-light: var(--eb-green-light);
 
   --font-sans: var(--eb-font-family);
   --font-heading: var(--eb-font-family-heading);
@@ -116,15 +107,15 @@ body {
   --tw-prose-bold: var(--eb-text);
   --tw-prose-counters: var(--eb-text-muted);
   --tw-prose-bullets: var(--eb-border);
-  --tw-prose-hr: var(--eb-muted);
+  --tw-prose-hr: var(--eb-border);
   --tw-prose-quotes: var(--eb-text);
   --tw-prose-quote-borders: var(--eb-accent);
   --tw-prose-captions: var(--eb-text-muted);
   --tw-prose-code: var(--eb-text);
   --tw-prose-pre-code: var(--eb-text);
-  --tw-prose-pre-bg: var(--eb-muted);
+  --tw-prose-pre-bg: var(--eb-border);
   --tw-prose-th-borders: var(--eb-border);
-  --tw-prose-td-borders: var(--eb-muted);
+  --tw-prose-td-borders: var(--eb-border);
   font-size: 1rem;
 }
 
