@@ -14,6 +14,9 @@ importers:
       '@fontsource-variable/karla':
         specifier: ^5.3.0
         version: 5.3.0
+      '@fontsource-variable/schibsted-grotesk':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@phosphor-icons/react':
         specifier: ^2.1.10
         version: 2.1.10(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -644,6 +647,9 @@ packages:
 
   '@fontsource-variable/karla@5.3.0':
     resolution: {integrity: sha512-CypH/IGhvpU0I4sue6YG+ZDyx5heglFJAiU2NClTkKOh+jsqjZ7AAgWKGG59+X1dGCN/9L4BLLacCXD7TBBETA==}
+
+  '@fontsource-variable/schibsted-grotesk@6.0.1':
+    resolution: {integrity: sha512-zFRV+tYg8CNX9I22UvAG/RGOj+oeobfH2DeyVcyoDWvsiXXjpPx/hs0glx5LDWc3kAB99RvncrB5gG2yJfv+pw==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -3206,6 +3212,8 @@ snapshots:
   '@exodus/bytes@1.8.0': {}
 
   '@fontsource-variable/karla@5.3.0': {}
+
+  '@fontsource-variable/schibsted-grotesk@6.0.1': {}
 
   '@img/colour@1.1.0': {}
 

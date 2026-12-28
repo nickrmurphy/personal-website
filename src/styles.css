@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/karla";
+@import "@fontsource-variable/schibsted-grotesk";
 @plugin "@tailwindcss/typography";
 
 /* EB design system tokens. Dark only. */
@@ -20,6 +21,8 @@
 
   /* Type */
   --eb-font-family: "Karla Variable", "Karla", system-ui, sans-serif;
+  --eb-font-family-heading:
+    "Schibsted Grotesk Variable", "Schibsted Grotesk", system-ui, sans-serif;
   --eb-font-size-body: 0.875rem;
   --eb-font-weight-body: 400;
   --eb-line-height-body: 1.5;
@@ -62,6 +65,7 @@
   --color-eb-danger: var(--eb-danger);
 
   --font-sans: var(--eb-font-family);
+  --font-heading: var(--eb-font-family-heading);
 
   --text-body: var(--eb-font-size-body);
   --text-body--line-height: var(--eb-line-height-body);
@@ -116,6 +120,7 @@ body {
 
 /* Section headings sit close to their text. */
 .prose-eb :is(h2, h3) {
+  font-family: var(--eb-font-family-heading);
   font-weight: 600;
   margin-bottom: 0.75rem;
 }
