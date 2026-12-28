@@ -12,8 +12,8 @@ importers:
         specifier: ^1.64.0
         version: 1.64.0(@types/node@22.19.7)(vite@7.3.1(@types/node@22.19.7)(jiti@2.6.1)(lightningcss@1.30.2)(tsx@4.21.0)(yaml@2.9.1))(wrangler@4.151.0(@types/node@22.19.7))
       '@fontsource-variable/karla':
-        specifier: ^6.0.0
-        version: 6.0.0
+        specifier: ^5.3.0
+        version: 5.3.0
       '@fontsource-variable/schibsted-grotesk':
         specifier: ^6.0.1
         version: 6.0.1
@@ -645,8 +645,8 @@ packages:
       '@exodus/crypto':
         optional: true
 
-  '@fontsource-variable/karla@6.0.0':
-    resolution: {integrity: sha512-+hJBmtY+ZUENIyzf0/F6FKSi/qSA5zKV6f1IN+T63RFPpdv4bQsg5u60RTnJdp2gFJb2RsRLV5HU6NUcACfKyw==}
+  '@fontsource-variable/karla@5.3.0':
+    resolution: {integrity: sha512-CypH/IGhvpU0I4sue6YG+ZDyx5heglFJAiU2NClTkKOh+jsqjZ7AAgWKGG59+X1dGCN/9L4BLLacCXD7TBBETA==}
 
   '@fontsource-variable/schibsted-grotesk@6.0.1':
     resolution: {integrity: sha512-zFRV+tYg8CNX9I22UvAG/RGOj+oeobfH2DeyVcyoDWvsiXXjpPx/hs0glx5LDWc3kAB99RvncrB5gG2yJfv+pw==}
@@ -3211,7 +3211,7 @@ snapshots:
 
   '@exodus/bytes@1.8.0': {}
 
-  '@fontsource-variable/karla@6.0.0': {}
+  '@fontsource-variable/karla@5.3.0': {}
 
   '@fontsource-variable/schibsted-grotesk@6.0.1': {}
 

@@ -16,7 +16,7 @@ export function Projects({ items }: { items: ProjectMeta[] }) {
               params={{ slug: project.slug }}
               className="group flex flex-col gap-3"
             >
-              <div className="overflow-hidden rounded-surface border border-eb-border transition-colors duration-200 ease-(--eb-ease-standard) group-hover:border-eb-border">
+              <div className="overflow-hidden rounded-surface border border-eb-muted transition-colors duration-200 ease-(--eb-ease-standard) group-hover:border-eb-border">
                 <img
                   src={project.image}
                   alt={project.imageAlt}
